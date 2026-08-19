@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   {% block title%}<title>Home</title>{% endblock %}
+
+    <link rel="stylesheet" href="{% static  'CSS/base.css' %}">
+  {% block css %}
+
+
+  {% endblock %}
+<body>
+
+    <nav class="navbar">
+
+        <a href="#" class="logo">MyWebsite</a>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="{% url 'service' %}">Services</a></li>
+
+            {% if request.user.is_authenticated %}
+            <li><a href="{% url 'logout' %}" class="logout">Logout</a></li>
+
+            {% else %}
+            <li><a href="{% url 'register' %}" class="register">Register</a></li>
+            <li><a href="{% url 'login' %}" class="login">Login</a></li>
+            {% endif %}  
+        </ul>
+
+    </nav>
+
+    <section>
+      This is a home page 
+    </section>
+    
+{% block content %}
+
+
+{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+ 
+  {% block css %}
+        <link rel="stylesheet" href="{% static  'CSS/regsiter.css' %}">
+
+  {% endblock %}
+   
+  {% block content %}
+    <section class="register-container">
+      <div class="register-box">
+        <h1>Create Account</h1>
+
+        <p class="subtitle">Join us and get started today</p>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+    
+        <form method="POST">
+          {% csrf_token %}
+
+          <div class="form-group">
+            <label for="username"> Username </label>
+
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Enter username"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email"> Email </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter email address"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password"> Password </label>
+
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Create password"
+              required
+            />
+          </div>
+
+
+          <button type="submit" class="register-btn">Create Account</button>
+        </form>
+
+        <div class="login-text">
+          Already have an account?
+          <a href="{% url 'login' %}"> Login </a>
+        </div>
+      </div>
+    </section>
+ 
+
+    {% endblock %}
